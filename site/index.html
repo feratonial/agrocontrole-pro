@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroControle Pro | Sistema de Gestão Agrícola</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading" class="loading-screen">
+        <div class="loading-content">
+            <div class="spinner-border text-success" role="status">
+                <span class="visually-hidden">Carregando...</span>
+            </div>
+            <h3 class="mt-3">AgroControle Pro</h3>
+            <p>Inicializando sistema...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-tree-fill me-2"></i>
+                AgroControle Pro
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">
+                            <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="areas.html">
+                            <i class="bi bi-geo-alt me-1"></i> Áreas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="estoque.html">
+                            <i class="bi bi-box-seam me-1"></i> Estoque
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="vendas.html">
+                            <i class="bi bi-cart-check me-1"></i> Vendas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="relatorios.html">
+                            <i class="bi bi-graph-up me-1"></i> Relatórios
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-1"></i> Perfil
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" id="userProfile">Meu Perfil</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="openSettings()">Configurações</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Sair</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container-fluid mt-5 pt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-2 col-md-3 d-none d-md-block sidebar">
+                <div class="sticky-top pt-4">
+                    <div class="card mb-4">
+                        <div class="card-body text-center">
+                            <div class="avatar mb-3">
+                                <i class="bi bi-person-circle fs-1 text-success"></i>
+                            </div>
+                            <h6 id="userName">Usuário</h6>
+                            <small class="text-muted" id="userRole">Administrador</small>
+                        </div>
+                    </div>
+                    
+                    <div class="list-group list-group-flush">
+                        <a href="dashboard.html" class="list-group-item list-group-item-action">
+                            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        </a>
+                        <a href="areas.html" class="list-group-item list-group-item-action">
+                            <i class="bi bi-geo-alt me-2"></i> Áreas
+                        </a>
+                        <a href="estoque.html" class="list-group-item list-group-item-action">
+                            <i class="bi bi-box-seam me-2"></i> Estoque
+                        </a>
+                        <a href="vendas.html" class="list-group-item list-group-item-action">
+                            <i class="bi bi-cart-check me-2"></i> Vendas
+                        </a>
+                        <a href="clientes.html" class="list-group-item list-group-item-action">
+                            <i class="bi bi-people me-2"></i> Clientes
+                        </a>
+                        <a href="atividades.html" class="list-group-item list-group-item-action">
+                            <i class="bi bi-calendar-check me-2"></i> Atividades
+                        </a>
+                        <a href="financeiro.html" class="list-group-item list-group-item-action">
+                            <i class="bi bi-cash-stack me-2"></i> Financeiro
+                        </a>
+                        <a href="relatorios.html" class="list-group-item list-group-item-action">
+                            <i class="bi bi-graph-up me-2"></i> Relatórios
+                        </a>
+                        <a href="configuracoes.html" class="list-group-item list-group-item-action">
+                            <i class="bi bi-gear me-2"></i> Configurações
+                        </a>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h6 class="card-title">Status Rápido</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <small>Áreas Ativas:</small>
+                                <strong id="quickAreas">0</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <small>Estoque Crítico:</small>
+                                <strong id="quickEstoque" class="text-danger">0</strong>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <small>Vendas Pendentes:</small>
+                                <strong id="quickVendas" class="text-warning">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="col-lg-10 col-md-9 main-content">
+                <div class="p-3">
+                    <!-- Page Header -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 id="pageTitle">Dashboard</h2>
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                                    <li class="breadcrumb-item active" id="currentPage">Dashboard</li>
+                                </ol>
+                            </nav>
+                        </div>
+                        <div>
+                            <button class="btn btn-success me-2" onclick="showQuickAction()">
+                                <i class="bi bi-plus-circle me-1"></i> Ação Rápida
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="refreshData()">
+                                <i class="bi bi-arrow-clockwise"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic Content -->
+                    <div id="contentArea">
+                        <!-- Content loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3 bg-light border-top">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <span class="text-muted">
+                        <i class="bi bi-tree-fill text-success me-1"></i>
+                        AgroControle Pro v3.0.0
+                    </span>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted" id="lastUpdate">
+                        Última atualização: --
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal fade" id="mainModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="modalTitle">Modal Title</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    Modal content goes here
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/app.js"></script>
+    
+    <script>
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadInitialData();
+        });
+    </script>
+</body>
+</html>
